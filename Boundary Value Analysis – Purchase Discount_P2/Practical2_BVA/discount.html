@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purchase Discount Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      background: #f2f5fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top left, #e1eaff 0, transparent 34rem),
+        #f2f5fb;
+    }
+
+    .calculator {
+      width: min(100%, 560px);
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid #e1e7f0;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 22px 60px rgba(34, 55, 96, .12);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #4263c7;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.25rem); }
+
+    .intro {
+      margin: 12px 0 28px;
+      color: #667085;
+      line-height: 1.6;
+    }
+
+    label { display: block; margin-bottom: 9px; font-weight: 700; }
+
+    .input-wrap { position: relative; }
+
+    .currency {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      color: #667085;
+      font-size: 1.05rem;
+      transform: translateY(-50%);
+    }
+
+    input {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 16px 12px 42px;
+      border: 1px solid #cbd4e2;
+      border-radius: 12px;
+      outline: none;
+      font: inherit;
+      font-size: 1.05rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus {
+      border-color: #4263c7;
+      box-shadow: 0 0 0 4px rgba(66, 99, 199, .13);
+    }
+
+    .hint { margin: 8px 0 20px; color: #788397; font-size: .88rem; }
+
+    button {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 12px;
+      background: #3156c8;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 750;
+      transition: background .2s, transform .2s;
+    }
+
+    button:hover { background: #2445ad; }
+    button:active { transform: translateY(1px); }
+
+    .result {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid #e1e7f0;
+      border-radius: 14px;
+      background: #f8faff;
+    }
+
+    .result h2 { margin: 0 0 14px; font-size: 1.08rem; }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .result-row:last-child { border-bottom: 0; }
+    .result-row span { color: #667085; }
+    .result-row strong { text-align: right; }
+
+    .error {
+      min-height: 1.3em;
+      margin: 14px 0 0;
+      color: #b42318;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 14px; }
+      .result { padding: 16px; }
+      .result-row { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="calculator">
+    <p class="eyebrow">Smart savings</p>
+    <h1>Purchase Discount Calculator</h1>
+    <p class="intro">Enter your purchase amount to see the discount and final payable amount.</p>
+
+    <label for="purchase-amount">Purchase amount</label>
+    <div class="input-wrap">
+      <span class="currency" aria-hidden="true">₹</span>
+      <input id="purchase-amount" type="number" min="0" max="100000" step="any"
+        placeholder="e.g. 5000" aria-describedby="amount-hint">
+    </div>
+    <p class="hint" id="amount-hint">Valid range: ₹0 to ₹100,000</p>
+    <button id="calculate-button" type="button">Calculate Discount</button>
+
+    <section class="result" id="result" data-state="idle" aria-live="polite">
+      <h2>Discount summary</h2>
+      <div class="result-row">
+        <span>Discount percentage</span>
+        <strong id="discount-percentage">—</strong>
+      </div>
+      <div class="result-row">
+        <span>Discount amount</span>
+        <strong id="discount-amount">—</strong>
+      </div>
+      <div class="result-row">
+        <span>Final payable amount</span>
+        <strong id="final-amount">—</strong>
+      </div>
+      <p class="error" id="validation-message" role="alert"></p>
+    </section>
+  </main>
+
+  <script>
+    const amountInput = document.getElementById("purchase-amount");
+    const result = document.getElementById("result");
+    const percentageOutput = document.getElementById("discount-percentage");
+    const discountOutput = document.getElementById("discount-amount");
+    const finalOutput = document.getElementById("final-amount");
+    const messageOutput = document.getElementById("validation-message");
+
+    function formatRupees(amount) {
+      return `₹${amount.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`;
+    }
+
+    document.getElementById("calculate-button").addEventListener("click", () => {
+      const rawAmount = amountInput.value.trim();
+      const amount = Number(rawAmount);
+      messageOutput.textContent = "";
+      percentageOutput.textContent = "—";
+      discountOutput.textContent = "—";
+      finalOutput.textContent = "—";
+
+      if (rawAmount === "" || !Number.isFinite(amount) || amount < 0 || amount > 100000) {
+        messageOutput.textContent = "Please enter an amount between ₹0 and ₹100,000.";
+        result.dataset.state = "invalid";
+        return;
+      }
+
+      let percentage = 0;
+      if (amount >= 10000) {
+        percentage = 15;
+      } else if (amount >= 5000) {
+        percentage = 10;
+      } else if (amount >= 1000) {
+        percentage = 5;
+      }
+
+      const discount = Number((amount * percentage / 100).toFixed(2));
+      const finalAmount = Number((amount - discount).toFixed(2));
+      percentageOutput.textContent = `${percentage}%`;
+      discountOutput.textContent = formatRupees(discount);
+      finalOutput.textContent = formatRupees(finalAmount);
+      result.dataset.state = "valid";
+    });
+  </script>
+</body>
+</html>
