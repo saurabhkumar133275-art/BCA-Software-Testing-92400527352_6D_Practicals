@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Input - Boundary Value Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 520px;
+            padding: 0 20px;
+        }
+
+        label, input, button {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            font-size: 16px;
+            padding: 8px;
+        }
+
+        input {
+            width: 100%;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        #message[data-result="accepted"] {
+            color: #176b2c;
+        }
+
+        #message[data-result="rejected"] {
+            color: #a32121;
+        }
+    </style>
+</head>
+<body>
+    <h1>Date Input Validation</h1>
+    <p>Enter a date from 01-01-2020 through 31-12-2030.</p>
+
+    <form id="date-form" novalidate>
+        <label for="date-input">Date:</label>
+        <input
+            id="date-input"
+            name="date"
+            type="date"
+            min="2020-01-01"
+            max="2030-12-31"
+            required
+        >
+        <button type="submit">Check Date</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <script>
+        const form = document.getElementById("date-form");
+        const dateInput = document.getElementById("date-input");
+        const message = document.getElementById("message");
+
+        // Clear an old result whenever the input changes.
+        dateInput.addEventListener("input", () => {
+            message.textContent = "";
+            message.removeAttribute("data-result");
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!dateInput.value) {
+                message.textContent = "Please enter a date.";
+                message.dataset.result = "rejected";
+            } else if (
+                dateInput.value < dateInput.min ||
+                dateInput.value > dateInput.max
+            ) {
+                message.textContent = "Date rejected. Enter a date from 01-01-2020 through 31-12-2030.";
+                message.dataset.result = "rejected";
+            } else {
+                message.textContent = "Date accepted.";
+                message.dataset.result = "accepted";
+            }
+        });
+    </script>
+</body>
+</html>
