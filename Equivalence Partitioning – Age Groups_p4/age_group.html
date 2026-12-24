@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Group Eligibility</title>
+</head>
+<body>
+    <h1>Age Group Eligibility</h1>
+    <form id="age-form">
+        <label for="age">Enter age:</label>
+        <input id="age" name="age" type="number" required>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="result" aria-live="polite"></p>
+
+    <script>
+        document.getElementById("age-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const age = Number(document.getElementById("age").value);
+            const result = document.getElementById("result");
+
+            if (age < 18 || age > 60) {
+                result.textContent = "Invalid age";
+            } else {
+                result.textContent = "Eligible age group";
+            }
+        });
+    </script>
+</body>
+</html>
