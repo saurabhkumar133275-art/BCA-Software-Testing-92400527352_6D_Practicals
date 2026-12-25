@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter - Practical 5</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fa; margin: 0; padding: 2rem; }
+    main { max-width: 520px; margin: 3rem auto; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 18px #18304a1a; }
+    h1 { margin-top: 0; color: #17365d; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, button { box-sizing: border-box; width: 100%; padding: 0.75rem; margin-top: 0.4rem; font-size: 1rem; }
+    button { margin-top: 1.5rem; border: 0; border-radius: 6px; background: #1d70b8; color: white; cursor: pointer; }
+    button:hover { background: #155a96; }
+    #result { min-height: 1.5rem; margin-top: 1.25rem; font-weight: 700; }
+    #result[data-status="error"] { color: #b42318; }
+    #result[data-status="success"] { color: #167447; }
+    .hint { color: #526170; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Currency Converter</h1>
+    <p class="hint">Supported currencies: INR, USD, EUR. Rates are fixed for this testing practical.</p>
+    <form id="converter-form" novalidate>
+      <label for="amount">Amount</label>
+      <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off">
+
+      <label for="from-currency">From currency</label>
+      <input id="from-currency" name="fromCurrency" type="text" autocomplete="off">
+
+      <label for="to-currency">To currency</label>
+      <input id="to-currency" name="toCurrency" type="text" autocomplete="off">
+
+      <button id="convert" type="submit">Convert</button>
+    </form>
+    <p id="result" aria-live="polite"></p>
+  </main>
+  <script>
+    const ratesToInr = { INR: 1, USD: 83.50, EUR: 90.20 };
+    const form = document.getElementById("converter-form");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const amountText = document.getElementById("amount").value.trim();
+      const amount = Number(amountText);
+      const from = document.getElementById("from-currency").value.trim().toUpperCase();
+      const to = document.getElementById("to-currency").value.trim().toUpperCase();
+
+      if (!amountText || !Number.isFinite(amount) || amount <= 0) {
+        showError("Amount must be greater than zero.");
+        return;
+      }
+      if (!Object.hasOwn(ratesToInr, from)) {
+        showError(`Unsupported currency: ${from || "(empty)"}`);
+        return;
+      }
+      if (!Object.hasOwn(ratesToInr, to)) {
+        showError(`Unsupported currency: ${to || "(empty)"}`);
+        return;
+      }
+
+      const converted = (amount * ratesToInr[from]) / ratesToInr[to];
+      result.dataset.status = "success";
+      result.textContent = `${converted.toFixed(2)} ${to}`;
+    });
+
+    function showError(message) {
+      result.dataset.status = "error";
+      result.textContent = `Error: ${message}`;
+    }
+  </script>
+</body>
+</html>
