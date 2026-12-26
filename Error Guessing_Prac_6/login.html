@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 6 - Login</title>
+    <style>
+        body {
+            align-items: center;
+            background: #f3f5f8;
+            display: flex;
+            font-family: Arial, sans-serif;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        main {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 18px #00000018;
+            padding: 32px;
+            width: min(360px, calc(100% - 48px));
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 16px 0 6px;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            font: inherit;
+            padding: 10px;
+            width: 100%;
+        }
+
+        button {
+            background: #1769aa;
+            border: 0;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        #message {
+            min-height: 1.25em;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Login</h1>
+        <form id="login-form" novalidate>
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password">
+            <button type="submit">Log in</button>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+    </main>
+    <script>
+        const form = document.querySelector("#login-form");
+        const message = document.querySelector("#message");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const username = document.querySelector("#username").value;
+            const password = document.querySelector("#password").value;
+
+            if (!username || !password) {
+                message.textContent = "Username and password are required.";
+            } else if (username.length > 32) {
+                message.textContent = "Username must be no more than 32 characters.";
+            } else if (username === "admin" && password === "12345") {
+                message.textContent = "Login successful.";
+            } else {
+                message.textContent = "Invalid username or password.";
+            }
+        });
+    </script>
+</body>
+</html>
