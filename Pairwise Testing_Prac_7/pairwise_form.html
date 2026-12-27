@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 7 - Pairwise Testing</title>
+    <style>
+        body {
+            max-width: 640px;
+            margin: 40px auto;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 6px;
+            font-weight: bold;
+        }
+
+        select, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 9px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f1f5f9;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pairwise Testing Form</h1>
+    <form id="pairwise-form">
+        <label for="browser">Browser</label>
+        <select id="browser" name="browser">
+            <option>Chrome</option>
+            <option>Firefox</option>
+        </select>
+
+        <label for="operating-system">Operating System</label>
+        <select id="operating-system" name="operatingSystem">
+            <option>Windows</option>
+            <option>Linux</option>
+        </select>
+
+        <label for="user-type">User Type</label>
+        <select id="user-type" name="userType">
+            <option>Admin</option>
+            <option>Guest</option>
+        </select>
+
+        <label for="login-status">Login Status</label>
+        <select id="login-status" name="loginStatus">
+            <option>Valid</option>
+            <option>Invalid</option>
+        </select>
+
+        <button id="submit-button" type="submit">Submit</button>
+    </form>
+
+    <div id="result" role="status" aria-live="polite">Submitted values will appear here.</div>
+
+    <script>
+        document.getElementById("pairwise-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const values = [
+                ["Browser", document.getElementById("browser").value],
+                ["Operating System", document.getElementById("operating-system").value],
+                ["User Type", document.getElementById("user-type").value],
+                ["Login Status", document.getElementById("login-status").value]
+            ];
+            document.getElementById("result").textContent = values
+                .map(([label, value]) => `${label}: ${value}`)
+                .join(" | ");
+        });
+    </script>
+</body>
+</html>

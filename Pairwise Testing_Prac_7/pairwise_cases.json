@@ -1,0 +1,38 @@
+[
+  {
+    "Browser": "Chrome",
+    "Operating System": "Windows",
+    "User Type": "Admin",
+    "Login Status": "Valid"
+  },
+  {
+    "Browser": "Firefox",
+    "Operating System": "Linux",
+    "User Type": "Guest",
+    "Login Status": "Valid"
+  },
+  {
+    "Browser": "Firefox",
+    "Operating System": "Windows",
+    "User Type": "Guest",
+    "Login Status": "Invalid"
+  },
+  {
+    "Browser": "Chrome",
+    "Operating System": "Linux",
+    "User Type": "Admin",
+    "Login Status": "Invalid"
+  },
+  {
+    "Browser": "Chrome",
+    "Operating System": "Linux",
+    "User Type": "Guest",
+    "Login Status": "Invalid"
+  },
+  {
+    "Browser": "Firefox",
+    "Operating System": "Linux",
+    "User Type": "Admin",
+    "Login Status": "Invalid"
+  }
+]
