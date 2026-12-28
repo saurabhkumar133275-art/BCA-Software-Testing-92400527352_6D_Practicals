@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Dashboard | Practical 8 Security Testing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') }}" aria-label="SecureLab dashboard">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <strong>SecureLab</strong>
+                <span>SOFTWARE TESTING · PRACTICAL 08</span>
+            </span>
+        </a>
+        <span class="environment-badge"><span></span> LOCAL DEMO</span>
+    </header>
+
+    <main class="dashboard-shell">
+        <section class="dashboard-card">
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow"><span>02</span> SECURITY TESTING</p>
+                    <h1 id="dashboard-title">You’re signed in.</h1>
+                    <p class="dashboard-welcome">Welcome back, <strong id="dashboard-username">{{ username }}</strong>. Your demo session is active.</p>
+                </div>
+                <div class="user-avatar" aria-hidden="true">{{ username[0]|upper }}</div>
+            </div>
+
+            <div class="session-banner">
+                <span class="session-status-dot" aria-hidden="true"></span>
+                <span><strong>Session active</strong><small>Your dashboard is protected while you’re signed in.</small></span>
+                <span class="session-label">SECURE SESSION</span>
+            </div>
+
+            <div class="dashboard-details">
+                <article class="detail-card">
+                    <span class="detail-icon detail-icon-green" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                            <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="detail-label">AUTHENTICATION</span>
+                    <strong>Login successful</strong>
+                    <small>You are signed in as {{ username }}.</small>
+                </article>
+                <article class="detail-card">
+                    <span class="detail-icon detail-icon-blue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="detail-label">SESSION SECURITY</span>
+                    <strong>Inactivity protection</strong>
+                    <small>Your session expires after {{ timeout_seconds }} seconds of inactivity.</small>
+                </article>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div id="flash-message" class="alert alert-{{ messages[0][0] }}" role="alert">
+                        <span class="alert-dot" aria-hidden="true"></span>
+                        {{ messages[0][1] }}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="dashboard-actions">
+                <p>Finished testing? Sign out to end your session.</p>
+                <form method="post" action="{{ url_for('logout') }}">
+                    <button id="logout-button" class="secondary-button" type="submit">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Log out
+                    </button>
+                </form>
+            </div>
+        </section>
+        <p class="dashboard-footnote">LOCAL DEMONSTRATION ONLY <span>·</span> SESSION PROTECTION ENABLED</p>
+    </main>
+</body>
+</html>
