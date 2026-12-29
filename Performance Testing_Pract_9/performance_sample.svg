@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+    <title id="title">Browser performance illustration</title>
+    <desc id="description">A sample browser window and a speedometer showing a page load.</desc>
+    <rect width="640" height="360" rx="18" fill="#e8f2ff"/>
+    <rect x="48" y="46" width="544" height="268" rx="14" fill="#ffffff" stroke="#bfd3eb" stroke-width="3"/>
+    <path d="M48 82h544" stroke="#bfd3eb" stroke-width="3"/>
+    <circle cx="74" cy="64" r="7" fill="#e87979"/>
+    <circle cx="98" cy="64" r="7" fill="#f3c45d"/>
+    <circle cx="122" cy="64" r="7" fill="#62bf8a"/>
+    <rect x="78" y="112" width="220" height="18" rx="9" fill="#145da0"/>
+    <rect x="78" y="146" width="276" height="10" rx="5" fill="#cfdae8"/>
+    <rect x="78" y="166" width="228" height="10" rx="5" fill="#cfdae8"/>
+    <rect x="78" y="196" width="190" height="72" rx="10" fill="#e8f2ff"/>
+    <path d="M432 246a76 76 0 0 1 152 0" fill="none" stroke="#dce8f5" stroke-width="18" stroke-linecap="round"/>
+    <path d="M432 246a76 76 0 0 1 112-66" fill="none" stroke="#2f80c9" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="508" cy="246" r="10" fill="#18304b"/>
+    <path d="m508 246 43-48" stroke="#18304b" stroke-width="7" stroke-linecap="round"/>
+    <text x="508" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18304b">LOAD TIME</text>
+</svg>
