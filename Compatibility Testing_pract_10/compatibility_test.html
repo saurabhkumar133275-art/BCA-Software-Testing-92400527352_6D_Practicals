@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Compatibility Testing</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1f2937;
+            background: #f3f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        header {
+            padding: 2rem 1rem;
+            text-align: center;
+            color: #ffffff;
+            background: #174ea6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1rem;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(31, 41, 55, 0.1);
+        }
+
+        nav a {
+            color: #174ea6;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        main {
+            width: min(100% - 2rem, 760px);
+            margin: 2rem auto;
+        }
+
+        section {
+            padding: 1.5rem;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(31, 41, 55, 0.08);
+        }
+
+        label {
+            display: block;
+            margin: 1.25rem 0 0.5rem;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #9ca3af;
+            border-radius: 5px;
+            font: inherit;
+        }
+
+        button {
+            margin-top: 1rem;
+            padding: 0.75rem 1.25rem;
+            border: 0;
+            border-radius: 5px;
+            color: #ffffff;
+            background: #174ea6;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #123d82;
+        }
+
+        #result-message {
+            min-height: 1.5rem;
+            margin-top: 1rem;
+            color: #176b3a;
+            font-weight: 700;
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 0.75rem 1rem;
+            }
+
+            main {
+                width: min(100% - 1rem, 760px);
+                margin: 1rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="home">
+        <h1>Browser Compatibility Testing</h1>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#test-form">Test Form</a>
+    </nav>
+
+    <main>
+        <section id="about">
+            <h2>Test the page in different browsers</h2>
+            <p>
+                This local webpage is used to check that common page elements
+                and form interactions work consistently across browsers.
+            </p>
+
+            <form id="test-form">
+                <label for="message-input">Enter a message</label>
+                <input
+                    id="message-input"
+                    name="message"
+                    type="text"
+                    placeholder="Type a message"
+                    required
+                >
+                <button id="submit-button" type="submit">Submit</button>
+                <p id="result-message" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const testForm = document.getElementById("test-form");
+        const messageInput = document.getElementById("message-input");
+        const resultMessage = document.getElementById("result-message");
+
+        testForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            resultMessage.textContent =
+                `Message submitted successfully: ${messageInput.value}`;
+        });
+    </script>
+</body>
+</html>
